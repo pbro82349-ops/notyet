@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotYet: see which money is really yours</title>
+<meta name="description" content="NotYet shows which part of your bank balance can still be taken back, and stops you before you send it to a scammer.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="#story">NotYet</a>
+  <nav aria-label="Sections"><a href="#try">Try your numbers</a><a href="#wrong">When it’s wrong</a></nav>
+</header>
+<main>
+<section id="story" class="wrap">
+  <h1>Some of the money in your account isn’t yours yet.</h1>
+  <p class="lead">When you deposit a check, your bank shows the money within days. If the check is fake, it can take weeks to find out, and then you have to pay it back. NotYet writes that money in pencil until it’s safe.</p>
+  <div class="play">
+    <div class="phone">
+      <h2>Your new “boss”</h2>
+      <div id="chat" class="chat" aria-live="polite"></div>
+    </div>
+    <div class="accounts">
+      <div class="steps">
+        <p id="when" class="when" aria-live="polite"></p>
+        <div><button type="button" id="back" class="quiet">Back</button><button type="button" id="next" class="main">Next</button></div>
+      </div>
+      <div class="acct"><h2>Your bank’s app</h2><p id="bankNum" class="num"></p><div id="bankBar" class="bar"></div><p id="bankText" class="say"></p></div>
+      <div class="acct ny"><h2>With NotYet</h2><p id="nyNum" class="num"></p><div id="nyBar" class="bar"></div><p id="nyText" class="say"></p></div>
+    </div>
+  </div>
+  <p class="fact">In FTC reports, the typical loss on a fake check job scam was $2,300, and people in their 20s were more than three times as likely as other age groups to report one. <a href="https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2020/12/income-scams-big-promises-big-losses" rel="noopener noreferrer">FTC, December 2020</a></p>
+</section>
+
+<section id="try" class="paper">
+  <div class="wrap">
+    <h2 class="big">Try your own numbers</h2>
+    <p class="lead">Nothing you type leaves this page, and it’s gone when you close it.</p>
+    <div class="tool">
+      <form id="form" autocomplete="off" novalidate>
+        <label>Balance your bank shows<span class="money"><input id="balance" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="7000"></span></label>
+        <fieldset>
+          <legend>Checks you deposited</legend>
+          <div id="checks"></div>
+          <button type="button" id="add" class="quiet">Add a check</button>
+        </fieldset>
+        <label>You want to send<span class="money"><input id="amount" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="1700"></span></label>
+      </form>
+      <div class="result">
+        <div id="myBar" class="bar tall"></div>
+        <div id="legend" class="legend"></div>
+        <div id="answer" class="answer" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wrong" class="wrap">
+  <h2 class="big">When it’s right, and when it’s wrong</h2>
+  <p class="lead">We wrote these cases ourselves and included ones we knew would fool it. They show how the rule behaves, not how accurate it would be in real life.</p>
+  <div class="tablebox"><table><thead><tr><th scope="col">What happens</th><th scope="col">NotYet</th><th scope="col">Was that right?</th></tr></thead><tbody id="cases"></tbody></table></div>
+  <p class="fact">NotYet never blocks you for good. You can always wait, call your bank, or send the money anyway.</p>
+</section>
+</main>
+<footer class="wrap">
+  <p>NotYet is a student prototype. It isn’t connected to any bank, and it isn’t financial advice. The 30-day wait is our own cautious choice, not a banking rule. If you think you sent money to a scammer, call your bank right away and report it at <a href="https://reportfraud.ftc.gov" rel="noopener noreferrer">ReportFraud.ftc.gov</a>.</p>
+</footer>
+</body>
+</html>
