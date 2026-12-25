@@ -51,8 +51,11 @@ function showStory() {
   // Phones hide old messages so the whole scene fits on the screen.
   [...chat.children].forEach((m, i) => m.classList.toggle("old", now.chat.length > 0 && i < messages.length - now.chat.length));
   $("bankNum").textContent = usd(now.bank);
-  $("bankNum").className = "num" + (now.bank < 0 ? " minus" : "");
-  $("nyNum").replaceChildren(usd(now.ny) + " ", now.pencil ? el("span", { className: "pencil", textContent: `+ ${usd(now.pencil)} not yet` }) : "");
+  $("bankSub").textContent = now.bank < 0 ? "You owe the bank" : "Available";
+  $("bankAcct").classList.toggle("broke", now.bank < 0);
+  $("nyNum").textContent = usd(now.ny);
+  $("nySub").textContent = now.pencil ? `+ ${usd(now.pencil)} not yet` : "All yours";
+  $("nySub").classList.toggle("pencil", !!now.pencil);
   bar($("bankBar"), { ...now.bankBar, full: FULL });
   bar($("nyBar"), { ...now.nyBar, full: FULL });
   for (const id of ["bankDid", "nyDid", "bankText", "nyText"]) $(id).textContent = now[id] ?? "";

@@ -23,18 +23,23 @@ button:disabled { opacity: .35; cursor: default; }
 nav { display: flex; gap: 1.5rem; }
 #story { padding-block: clamp(.75rem, 2vw, 1.5rem) 4.5rem; }
 
-.play { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; margin-top: 2rem; scroll-margin: 1rem; }
+.play { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.25rem; margin-top: 2rem; scroll-margin: 1rem; }
 .play h2 { font-size: 1.0625rem; font-weight: 650; }
 .when { grid-column: 1 / -1; margin-bottom: .8rem; font-weight: 750; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
-.phone { background: var(--paper); padding: 1.25rem; border-radius: 20px; grid-row: 2 / span 2; min-height: 25rem; }
+.phone { background: var(--paper); padding: 1.25rem; border-radius: 20px; grid-row: 2 / span 2; min-height: 23rem; }
 .chat { display: grid; gap: .6rem; margin-top: 1rem; justify-items: start; }
 .chat p { background: #fff; padding: .6rem .9rem; border-radius: 4px 16px 16px 16px; max-width: 92%; }
 .chat .me { justify-self: end; background: var(--ink); color: #fff; border-radius: 16px 4px 16px 16px; }
 .steps { grid-column: 2 / -1; display: flex; gap: .6rem; align-items: start; padding-top: 1.25rem; }
-.acct { padding-block: 1.25rem; border-top: 2px solid var(--ink); }
-.num { font-size: 2.7rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ink); }
-.num.minus { color: var(--eraser); }
-.num .pencil { font: 400 .62em Kalam, cursive; letter-spacing: 0; color: var(--lead); white-space: nowrap; }
+.acct { padding: 1.25rem; border: 2px solid var(--line); border-radius: 20px; transition: background .35s, color .35s, border-color .35s; }
+.acct.mine { border-color: var(--ink); }
+/* The moment the check bounces */
+.acct.broke { background: var(--eraser); border-color: var(--eraser); color: #fff; }
+.acct.broke .num { color: #fff; }
+.acct.broke .owe { background: #fff; }
+.under { font-weight: 650; line-height: 1.6rem; margin-bottom: .7rem; }
+.under.pencil { font: 400 1.6rem/1.6rem Kalam, cursive; color: var(--lead); }
+.num { font-size: 3.6rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ink); }
 .say { margin-top: .7rem; max-width: 52ch; }
 .did { display: inline-block; margin-top: .8rem; padding: .15rem .7rem; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 700; font-size: 1.25rem; }
 .did.stopped { background: var(--eraser); }
@@ -114,7 +119,8 @@ footer p { max-width: 80ch; }
 @media (max-width: 640px) {
   .play { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; }
   .phone { padding: 1rem; margin-bottom: .75rem; }
-  .acct { padding-block: 1rem; }
+  .acct { padding: 1rem; }
+  .acct + .acct { margin-top: .75rem; }
 }
 @media (max-width: 480px) {
   .start button, .file { padding-inline: .8rem; }
