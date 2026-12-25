@@ -15,6 +15,24 @@ NotYet splits your balance into money that's yours (ink) and money that can stil
 
 A check stays in pencil for 30 days, or until your bank confirms it with the bank that issued it.
 
+## What you can do on the page
+
+- **Play the story.** You press send in a made-up bank app and see NotYet stop the same payment. Then it skips three weeks and the check bounces.
+- **Try an example.** Three buttons fill in the form: a fake job, a bike buyer who overpays, and a normal bill.
+- **Open a bank file (CSV).** The browser reads it and it isn't sent anywhere. NotYet looks for check deposits that are still in pencil and fills them in for you to check.
+- **Save a calendar reminder.** You get a calendar file (.ics) with an all-day event for each check, on the day it leaves pencil. It tells you to call your bank first.
+
+## Bank files
+
+The file needs columns for the date, the description, and either one amount or separate debit and credit amounts. A balance column is optional. `sample.csv` shows the format. It's made up, and its dates are fixed, so the "Try a made-up file" button builds the same file with fresh dates.
+
+- Dates: `2026-12-24`, `12/24/2026` or `12/24/26`. Month comes first.
+- Amounts: `$1,234.56`, `(50.00)` or `-50`.
+- If there are two date columns, it uses the posting date, because that's usually later and so more careful.
+- It counts a row as a check deposit if money came in and the description says "check deposit", "mobile deposit", "remote deposit" or "deposited check". It skips direct deposits, fees and returned checks.
+- It fills in the balance only if one row is clearly the newest and every row could be read.
+- Files over 2 MB, or with more than 50 recent check deposits, are refused.
+
 ## Run it
 
 ```
@@ -24,8 +42,10 @@ node --test test.mjs    # run the tests
 
 ## Files
 
-- `core.js`: the rules and the test cases
+- `core.js`: the rules, the bank file reader, the calendar reminder, the examples and the test cases
 - `app.js`, `index.html`, `style.css`: the site
+- `sample.csv`: a made-up bank file that shows the format
+- `_headers`: security settings for the web host
 - `test.mjs`: tests
 
 ## Limits
@@ -34,6 +54,8 @@ node --test test.mjs    # run the tests
 - It only looks at checks. Other payments can be reversed too.
 - It misses scams if you answer the question wrong, mark a check as confirmed too soon, or the scammer waits more than 30 days.
 - It also stops some honest payments, like spending a real paycheck early.
+- Finding checks in a bank file is a guess from the words. Banks word things differently, so it can miss a check or pick a wrong one. We've only tested it on files we made up.
+- Files with the day before the month can be read wrong.
 - 30 days is our own cautious choice, not a banking rule.
 
 ## Sources

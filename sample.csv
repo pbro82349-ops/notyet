@@ -1,0 +1,10 @@
+Made-up example. Not real bank data.
+Date,Description,Amount,Balance
+2026-11-11,"Mobile check deposit",85.00,"$1,325.50"
+2026-12-06,"Direct deposit, corner cafe payroll",412.36,"$1,737.86"
+2026-12-10,"Phone bill",-50.00,"$1,687.86"
+2026-12-14,"Check deposit, branch 12",150.00,"$1,837.86"
+2026-12-17,"Check 204 paid",-60.00,"$1,777.86"
+2026-12-21,"Grocery store",-38.72,"$1,739.14"
+2026-12-24,"Mobile check deposit",1850.00,"$3,589.14"
+2026-12-25,"Bus pass",-24.00,"$3,565.14"

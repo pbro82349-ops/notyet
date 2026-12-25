@@ -17,20 +17,23 @@
 <main>
 <section id="story" class="wrap">
   <h1>Some of the money in your account isn’t yours yet.</h1>
-  <p class="lead">When you deposit a check, your bank shows the money within days. If the check is fake, it can take weeks to find out, and then you have to pay it back. NotYet writes that money in pencil until it’s safe.</p>
-  <div class="play">
+  <p class="lead">When you deposit a check, your bank shows the money within days. If the check is fake, it can take weeks to find out, and then you have to pay it back. NotYet writes that money in pencil, so you don’t send it too soon.</p>
+  <div class="play" id="play">
+    <p id="when" class="when" aria-live="polite"></p>
     <div class="phone">
       <h2>Your new “boss”</h2>
       <div id="chat" class="chat" aria-live="polite"></div>
     </div>
-    <div class="accounts">
-      <div class="steps">
-        <p id="when" class="when" aria-live="polite"></p>
-        <div><button type="button" id="back" class="quiet">Back</button><button type="button" id="next" class="main">Next</button></div>
-      </div>
-      <div class="acct"><h2>Your bank’s app</h2><p id="bankNum" class="num"></p><div id="bankBar" class="bar"></div><p id="bankText" class="say"></p></div>
-      <div class="acct ny"><h2>With NotYet</h2><p id="nyNum" class="num"></p><div id="nyBar" class="bar"></div><p id="nyText" class="say"></p></div>
+    <div class="acct">
+      <h2>Your bank’s app</h2><p id="bankNum" class="num"></p><div id="bankBar" class="bar"></div>
+      <div aria-live="polite"><p id="bankDid" class="did"></p><p id="bankText" class="say"></p></div>
+      <button type="button" id="send" class="main"></button>
     </div>
+    <div class="acct">
+      <h2>With NotYet</h2><p id="nyNum" class="num"></p><div id="nyBar" class="bar"></div>
+      <div aria-live="polite"><p id="nyDid" class="did stopped"></p><p id="nyText" class="say"></p></div>
+    </div>
+    <div id="steps" class="steps"><button type="button" id="back" class="quiet">Back</button><button type="button" id="next" class="main"></button></div>
   </div>
   <p class="fact">In FTC reports, the typical loss on a fake check job scam was $2,300, and people in their 20s were more than three times as likely as other age groups to report one. <a href="https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2020/12/income-scams-big-promises-big-losses" rel="noopener noreferrer">FTC, December 2020</a></p>
 </section>
@@ -38,7 +41,13 @@
 <section id="try" class="paper">
   <div class="wrap">
     <h2 class="big">Try your own numbers</h2>
-    <p class="lead">Nothing you type leaves this page, and it’s gone when you close it.</p>
+    <p class="lead">Nothing you type or open leaves this page, and it’s gone when you close it.</p>
+    <div class="start">
+      <div role="group" aria-labelledby="exLabel"><p id="exLabel">Start with an example</p><div id="examples" class="row"></div></div>
+      <div role="group" aria-labelledby="fileLabel"><p id="fileLabel">Or use your bank’s history</p>
+        <div class="row"><label class="quiet file">Open a bank file (CSV)<input type="file" id="file" accept=".csv,text/csv"></label><button type="button" id="sample" class="quiet">Try a made-up file</button></div></div>
+    </div>
+    <div id="note" class="note" tabindex="-1" aria-live="polite" hidden></div>
     <div class="tool">
       <form id="form" autocomplete="off" novalidate>
         <label>Balance your bank shows<span class="money"><input id="balance" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="7000"></span></label>
@@ -53,6 +62,7 @@
         <div id="myBar" class="bar tall"></div>
         <div id="legend" class="legend"></div>
         <div id="answer" class="answer" aria-live="polite"></div>
+        <div id="remind" class="remind"><button type="button" id="save" class="quiet">Save a calendar reminder</button><p id="remindText"></p></div>
       </div>
     </div>
   </div>
