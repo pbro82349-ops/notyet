@@ -5,78 +5,152 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NotYet: see which money is really yours</title>
 <meta name="description" content="NotYet shows which part of your bank balance can still be taken back, and stops you before you send it to a scammer.">
+<meta name="theme-color" content="#1d2f8f">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/alfaslab.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="top wrap">
+<header class="top">
   <a class="brand" href="#story">NotYet</a>
   <nav aria-label="Sections"><a href="#try">Try your numbers</a><a href="#wrong">When it’s wrong</a></nav>
 </header>
 <main>
-<section id="story" class="wrap">
-  <h1>Some of the money in your account isn’t yours yet.</h1>
-  <p class="lead">When you deposit a check, your bank shows the money within days. If the check is fake, it can take weeks to find out, and then you have to pay it back. NotYet writes that money in pencil, so you don’t send it too soon.</p>
-  <div class="play" id="play">
-    <p id="when" class="when" aria-live="polite"></p>
-    <div class="phone">
-      <h2>Your new “boss”</h2>
-      <div id="chat" class="chat" aria-live="polite"></div>
-    </div>
-    <div class="acct" id="bankAcct">
-      <h2>Your bank’s app</h2><p id="bankNum" class="num"></p><p id="bankSub" class="under"></p><div id="bankBar" class="bar"></div>
-      <div aria-live="polite"><p id="bankDid" class="did"></p><p id="bankText" class="say"></p></div>
-      <button type="button" id="send" class="main"></button>
-    </div>
-    <div class="acct mine">
-      <h2>With NotYet</h2><p id="nyNum" class="num"></p><p id="nySub" class="under"></p><div id="nyBar" class="bar"></div>
-      <div aria-live="polite"><p id="nyDid" class="did stopped"></p><p id="nyText" class="say"></p></div>
-    </div>
-    <div id="steps" class="steps"><button type="button" id="back" class="quiet">Back</button><button type="button" id="next" class="main"></button></div>
-  </div>
-  <p class="fact">In FTC reports, the typical loss on a fake check job scam was $2,300, and people in their 20s were more than three times as likely as other age groups to report one. <a href="https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2020/12/income-scams-big-promises-big-losses" rel="noopener noreferrer">FTC, December 2020</a></p>
-</section>
 
-<section id="try" class="paper">
-  <div class="wrap">
-    <h2 class="big">Try your own numbers</h2>
-    <p class="lead">Nothing you type or open leaves this page, and it’s gone when you close it.</p>
-    <div class="start">
-      <div role="group" aria-labelledby="exLabel"><p id="exLabel">Start with an example</p><div id="examples" class="row"></div></div>
-      <div role="group" aria-labelledby="fileLabel"><p id="fileLabel">Or use your bank’s history</p>
-        <div class="row"><label class="quiet file">Open a bank file (CSV)<input type="file" id="file" accept=".csv,text/csv"></label><button type="button" id="sample" class="quiet">Try a made-up file</button></div></div>
+<!-- The first screen: the desk, the message from the “boss”, and the same payment in two apps -->
+<section id="story">
+  <div class="play" id="play">
+    <div id="stage">
+      <img id="still" src="still.svg" alt="">
+      <canvas id="scene" aria-hidden="true"></canvas>
     </div>
-    <div id="note" class="note" tabindex="-1" aria-live="polite" hidden></div>
-    <div class="tool">
-      <form id="form" autocomplete="off" novalidate>
-        <label>Balance your bank shows<span class="money"><input id="balance" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="7000"></span></label>
-        <fieldset>
-          <legend>Checks you deposited</legend>
-          <div id="checks"></div>
-          <button type="button" id="add" class="quiet">Add a check</button>
-        </fieldset>
-        <label>You want to send<span class="money"><input id="amount" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="1700"></span></label>
-      </form>
-      <div class="result">
-        <div id="myBar" class="bar tall"></div>
-        <div id="legend" class="legend"></div>
-        <div id="answer" class="answer" aria-live="polite"></div>
-        <div id="remind" class="remind"><button type="button" id="save" class="quiet">Save a calendar reminder</button><p id="remindText"></p></div>
+
+    <div class="pitch">
+      <h1>Some of the money in your account isn’t yours yet.</h1>
+      <div class="who"><p id="when" class="when" aria-live="polite"></p><h2 class="from">Your new “boss”</h2></div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div class="controls">
+        <button type="button" id="send" class="main"></button>
+        <div id="steps" class="steps"><button type="button" id="next" class="main"></button><button type="button" id="back" class="quiet">Back</button></div>
+      </div>
+    </div>
+
+    <div class="counter">
+      <div class="acct" id="bankAcct">
+        <h2>Your bank’s app</h2>
+        <p id="bankNum" class="num"></p>
+        <p id="bankSub" class="under"></p>
+        <div class="told" aria-live="polite"><p id="bankDid" class="did"></p><p id="bankText" class="say"></p></div>
+      </div>
+      <div class="acct mine">
+        <h2>With NotYet</h2>
+        <p id="nyNum" class="num"></p>
+        <p id="nySub" class="under"></p>
+        <div class="told" aria-live="polite"><p id="nyDid" class="did stopped"></p><p id="nyText" class="say"></p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="wrong" class="wrap">
-  <h2 class="big">When it’s right, and when it’s wrong</h2>
-  <p class="lead">We wrote these cases ourselves and included ones we knew would fool it. They show how the rule behaves, not how accurate it would be in real life.</p>
-  <div class="tablebox"><table><thead><tr><th scope="col">What happens</th><th scope="col">NotYet</th><th scope="col">Was that right?</th></tr></thead><tbody id="cases"></tbody></table></div>
-  <p class="fact">NotYet never blocks you for good. You can always wait, call your bank, or send the money anyway.</p>
+<!-- Why it happens. Scrolling rubs the check out of the sum. -->
+<section id="gap">
+  <div class="pin">
+    <svg id="sum" class="sum" viewBox="0 0 760 640" aria-hidden="true">
+      <defs>
+        <pattern id="graphite" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="7" height="7" fill="#5d6576"/><path d="M0 1.2H7M0 4.8H7" stroke="#8b93a4" stroke-width=".9"/></pattern>
+        <mask id="rubbed" maskUnits="userSpaceOnUse" x="0" y="180" width="760" height="260"><rect y="180" width="760" height="260" fill="#fff"/><path id="rub" d="M70 392L150 236L186 404L262 226L300 404L376 226L414 404L490 226L528 404L604 226L640 400L712 240" fill="none" stroke="#000" stroke-width="84" stroke-linejoin="round" stroke-linecap="round"/></mask>
+      </defs>
+      <text class="label" x="40" y="60">What you had</text><text id="sumOwn" class="ink" x="720" y="150" text-anchor="end"></text>
+      <text class="label" x="40" y="236">The check</text>
+      <text class="pencil ghost sumCheck" x="720" y="376" text-anchor="end"></text>
+      <g mask="url(#rubbed)"><text class="pencil sumCheck" x="720" y="376" text-anchor="end"></text></g>
+      <path class="total" d="M40 446H720M40 454H720"/>
+      <text class="label" x="40" y="510">Yours to send</text><text id="sumYours" class="ink" x="720" y="600" text-anchor="end"></text>
+      <g id="crumbs"></g>
+      <g id="eraser"><path d="M-64 14L58 14L70 30L-52 30Z" fill="#14205f" opacity=".16"/><rect x="-66" y="-30" width="126" height="48" rx="7" fill="#f2a3b3"/><rect x="-66" y="-30" width="126" height="13" rx="6" fill="#fbc9d2"/><rect x="-22" y="-32" width="84" height="52" rx="3" fill="#1d2f8f"/><path d="M-10-32v52M50-32v52" stroke="#fff" stroke-width="4"/><rect x="-22" y="-32" width="84" height="11" fill="#fff" opacity=".22"/></g>
+    </svg>
+    <div class="why">
+      <h2 class="big">NotYet writes that money in pencil</h2>
+      <p class="lead">When you deposit a check, your bank shows the money within days. If the check is fake, it can take weeks to find out, and then you have to pay it back. NotYet writes that money in pencil, so you don’t send it too soon.</p>
+      <p class="fact">In FTC reports, the typical loss on a fake check job scam was $2,300, and people in their 20s were more than three times as likely as other age groups to report one. <a href="https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2020/12/income-scams-big-promises-big-losses" rel="noopener noreferrer">FTC, December 2020</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Your numbers: examples and the slip on the left, the answer on the right -->
+<section id="try">
+  <div class="fill">
+    <h2 class="big">Try your own numbers</h2>
+    <p class="lead">Pick an example or fill in the slip. Nothing you type or open leaves this page, and it’s gone when you close it.</p>
+    <div id="examples" class="pocket" role="group" aria-label="Start with an example"></div>
+    <div id="note" class="note" aria-live="polite" hidden></div>
+    <form id="form" class="slip" autocomplete="off" novalidate>
+      <label class="line">Balance your bank shows<span class="money"><input id="balance" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="7000"></span></label>
+      <fieldset>
+        <legend>Checks you deposited</legend>
+        <div id="checks"></div>
+        <button type="button" id="add" class="link">Add a check</button>
+      </fieldset>
+      <label class="line">You want to send<span class="money"><input id="amount" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="1700"></span></label>
+    </form>
+  </div>
+  <div class="result" id="result">
+    <div class="tape"><div id="myBar" class="bar"></div><div id="legend" class="legend"></div></div>
+    <div id="answer" class="answer" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- A bank file prints out, and the checks still in pencil get circled -->
+<section id="bankfile">
+  <div class="open">
+    <h2 class="big">Or use your bank’s history</h2>
+    <p class="lead">Open the CSV file your bank lets you download. NotYet looks for checks that are still in pencil and fills in the slip for you.</p>
+    <div class="row"><button type="button" id="sample" class="main">Try a made-up file</button><label class="quiet file">Open a bank file (CSV)<input type="file" id="file" accept=".csv,text/csv"></label></div>
+    <div id="fileNote" class="filenote" tabindex="-1" aria-live="polite" hidden></div>
+  </div>
+  <div class="printer"><div class="slot" aria-hidden="true"></div><div class="mouth"><div id="paper" class="printout"></div></div></div>
+</section>
+
+<!-- The 30-day wait, as a tear-off calendar -->
+<section id="remind">
+  <div class="pad" aria-hidden="true"><div id="page" class="leaf"></div></div>
+  <div class="wait">
+    <h2 class="big" id="waitTitle"></h2>
+    <div id="days" class="days" aria-hidden="true"></div>
+    <p id="remindText" class="lead"></p>
+    <button type="button" id="save" class="light">Save a calendar reminder</button>
+  </div>
+</section>
+
+<!-- Marked like a test paper, mistakes included -->
+<section id="wrong">
+  <div class="head">
+    <h2 class="big">When it’s right, and when it’s wrong</h2>
+    <p class="lead">We wrote these cases ourselves and included ones we knew would fool it. They show how the rule behaves, not how accurate it would be in real life.</p>
+  </div>
+  <div id="cases" class="cases"></div>
+  <p class="never">NotYet never blocks you for good. You can always wait, call your bank, or send the money anyway.</p>
 </section>
 </main>
-<footer class="wrap">
-  <p>NotYet is a student prototype. It isn’t connected to any bank, and it isn’t financial advice. The 30-day wait is our own cautious choice, not a banking rule. If you think you sent money to a scammer, call your bank right away and report it at <a href="https://reportfraud.ftc.gov" rel="noopener noreferrer">ReportFraud.ftc.gov</a>.</p>
+
+<!-- The back of the check -->
+<footer>
+  <div class="back">
+    <div class="endorse">
+      <h2>If you think you sent money to a scammer</h2>
+      <p>Call your bank right away and report it at <a href="https://reportfraud.ftc.gov" rel="noopener noreferrer">ReportFraud.ftc.gov</a>.</p>
+    </div>
+    <div class="fine">
+      <p>NotYet is a student prototype. It isn’t connected to any bank, and it isn’t financial advice. The 30-day wait is our own cautious choice, not a banking rule.</p>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://consumer.ftc.gov/fakechecks" rel="noopener noreferrer">How to spot, avoid, and report fake check scams</a>, FTC</li>
+        <li><a href="https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2020/12/income-scams-big-promises-big-losses" rel="noopener noreferrer">Income scams: big promises, big losses</a>, FTC, December 2020</li>
+      </ul>
+      <p>Built with help from Claude, an AI assistant by Anthropic.</p>
+    </div>
+  </div>
 </footer>
 </body>
 </html>

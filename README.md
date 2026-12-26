@@ -17,9 +17,10 @@ A check stays in pencil for 30 days, or until your bank confirms it with the ban
 
 ## What you can do on the page
 
-- **Play the story.** You press send in a made-up bank app and see NotYet stop the same payment. Then it skips three weeks and the check bounces.
-- **Try an example.** Three buttons fill in the form: a fake job, a bike buyer who overpays, and a normal bill.
-- **Open a bank file (CSV).** The browser reads it and it isn't sent anywhere. NotYet looks for check deposits that are still in pencil and fills them in for you to check.
+- **Play the story.** You press send in a made-up bank app and see NotYet stop the same payment. Then it skips three weeks and the check bounces. With reduced motion set on your device, the words change with no movement.
+- **Scroll the sum.** The check is written in pencil, and scrolling rubs it out.
+- **Try an example.** Three paper checks fill in the slip: a fake job, a bike buyer who overpays, and a normal bill.
+- **Open a bank file (CSV).** The browser reads it and it isn't sent anywhere. NotYet looks for check deposits that are still in pencil and fills them in for you to check. The last rows of the file print out with a pencil ring around each one.
 - **Save a calendar reminder.** You get a calendar file (.ics) with an all-day event for each check, on the day it leaves pencil. It tells you to call your bank first.
 
 ## Bank files
@@ -43,7 +44,11 @@ node --test test.mjs    # run the tests
 ## Files
 
 - `core.js`: the rules, the bank file reader, the calendar reminder, the examples and the test cases
-- `app.js`, `index.html`, `style.css`: the site
+- `index.html`, `style.css`: the page and how it looks
+- `app.js`: the story, the slip, the answer and the bank file
+- `motion.js`: the moving parts (rolling numbers, the eraser, the calendar page) and the link to the 3D desk
+- `scene.js`: the 3D desk, using `objects.js` (the things on it), `paper.js` (how the check bends) and `print.js` (what's printed on them). If it can't load, the page shows `still.svg` instead
+- `print.svg`: the thin security lines on the paper checks
 - `sample.csv`: a made-up bank file that shows the format
 - `_headers`: security settings for the web host
 - `test.mjs`: tests
@@ -65,4 +70,4 @@ node --test test.mjs    # run the tests
 
 ## Credits
 
-Built with help from Claude, an AI assistant by Anthropic. Fonts: Bricolage Grotesque and Kalam, both under the SIL Open Font License.
+Built with help from Claude, an AI assistant by Anthropic. Fonts: Alfa Slab One, Bricolage Grotesque, Kalam, Diplomata SC, Old Standard TT and La Belle Aurore, all under the SIL Open Font License 1.1. 3D: three.js, under the MIT License (`vendor/LICENSE`).
